@@ -1,0 +1,14 @@
+FROM maven:3.8.1-openjdk-8-slim AS builder
+WORKDIR /app
+COPY pom.xml .
+RUN mvn -e -B dependency:resolve
+COPY src ./src
+RUN mvn clean -e -B package
+
+FROM openjdk:8-jre-alpine3.9
+ENV KAFKA_PRODUCER_DEMO_FILE=KafkaProducerDemo-0.0.1-fat.jar
+WORKDIR /app
+COPY --from=builder /app/target/${KAFKA_PRODUCER_DEMO_FILE} .
+COPY static ./static
+
+CMD ["java", "-jar", "./KafkaProducerDemo-0.0.1-fat.jar"]

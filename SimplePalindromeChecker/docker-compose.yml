@@ -1,0 +1,19 @@
+version: '3.4'
+services:
+ palindrome-checker:
+  image: grusu94/palindrome-checker:v0.0.1
+  ports:
+   - "3000:8080"
+  networks:
+   - palindrome-checker-app
+
+ my-nginx:
+  image: my-nginx:v0.0.1
+  ports:
+   - "3001:80"
+  networks:
+   - palindrome-checker-app
+   
+networks:
+  palindrome-checker-app:
+  external: true

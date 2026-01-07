@@ -1,0 +1,5 @@
+andrei22, Popescu, Andrei, 22, romana
+luci33, Ionescu, Lucian, 33, italiana
+stefan17, Trahanache, Stefan, 17, romana
+macron55, Bonjour, Macron, 55, franceza
+julien45, Paige, Julien, 45, franceza
